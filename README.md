@@ -1,3 +1,3 @@
-# Engineering Lab Template
+# Typelock Backend Core
 
-#### Template repository for engineering laboratories. Provides a structured workflow for managing tasks, experiments, research, implementations, roadmaps, and qualification progress across technical domains.
+#### A TypeScript backend architecture project demonstrating advanced type-system usage: generics, conditional types, mapped types, branded types, type-safe configuration, typed repositories, Result/Error models, strict contracts, and compile-time safety patterns.
