@@ -1,1641 +1,1644 @@
 # Typelock Backend Core Roadmap
 
-## 1. Основы TypeScript type system
+## 1. TypeScript type system fundamentals
 
-### 001. Исследовать structural typing
+### 001. Research structural typing
 
-Разобрать совместимость типов по структуре, а не по явному имени declaration.
+Analyze type compatibility by structure rather than by the explicit name of the declaration.
 
-### 002. Сравнить structural и nominal typing
+### 002. Compare structural and nominal typing
 
-Определить преимущества и риски structural typing для backend domain models.
+Determine the advantages and risks of structural typing for backend domain models.
 
-### 003. Исследовать compile-time и runtime boundaries
+### 003. Research compile-time and runtime boundaries
 
-Зафиксировать, что TypeScript types удаляются при compilation и не проверяют внешние данные во время выполнения.
+Record that TypeScript types are removed during compilation and do not validate external data at runtime.
 
-### 004. Исследовать type erasure
+### 004. Research type erasure
 
-Проверить, какие interfaces, aliases, generics и type-only imports отсутствуют в JavaScript output.
+Check which interfaces, aliases, generics, and type-only imports are absent from the JavaScript output.
 
-### 005. Исследовать type inference
+### 005. Research type inference
 
-Разобрать inference variables, return types, contextual typing и generic arguments.
+Analyze inference of variables, return types, contextual typing, and generic arguments.
 
-### 006. Исследовать contextual typing
+### 006. Research contextual typing
 
-Проверить вывод типов callback parameters на основании ожидаемого contract.
+Check inference of callback parameter types based on the expected contract.
 
-### 007. Исследовать literal type widening
+### 007. Research literal type widening
 
-Сравнить вывод `string`, string literal и readonly literal structures.
+Compare inference of `string`, a string literal, and readonly literal structures.
 
-### 008. Исследовать `as const`
+### 008. Research `as const`
 
-Использовать const assertion для сохранения literal values и readonly properties.
+Use const assertions to preserve literal values and readonly properties.
 
-### 009. Исследовать `satisfies`
+### 009. Research `satisfies`
 
-Проверять соответствие contract без потери точного inferred type выражения.
+Check conformance to a contract without losing the exact inferred type of the expression.
 
-### 010. Сравнить annotation, assertion и satisfies
+### 010. Compare annotation, assertion, and satisfies
 
-Зафиксировать различия `: Type`, `as Type` и `satisfies Type`.
+Record the differences between `: Type`, `as Type`, and `satisfies Type`.
 
-### 011. Исследовать excess property checks
+### 011. Research excess property checks
 
-Проверить различия проверки object literal и предварительно созданной variable.
+Check differences in validation between an object literal and a previously created variable.
 
-### 012. Исследовать assignment compatibility
+### 012. Research assignment compatibility
 
-Разобрать совместимость source и target types для objects, functions и classes.
+Analyze compatibility of source and target types for objects, functions, and classes.
 
-### 013. Исследовать type aliases и interfaces
+### 013. Research type aliases and interfaces
 
-Сравнить declaration merging, extends, intersections и public API use cases.
+Compare declaration merging, extends, intersections, and public API use cases.
 
-### 014. Исследовать declaration merging
+### 014. Research declaration merging
 
-Проверить объединение interface, namespace и module declarations.
+Check merging of interface, namespace, and module declarations.
 
-### 015. Исследовать union types
+### 015. Research union types
 
-Моделировать альтернативные состояния и варианты backend contracts.
+Model alternative states and variants of backend contracts.
 
-### 016. Исследовать intersection types
+### 016. Research intersection types
 
-Объединять независимые capabilities и metadata contracts.
+Combine independent capabilities and metadata contracts.
 
-### 017. Исследовать `unknown`
+### 017. Research `unknown`
 
-Использовать `unknown` как безопасный тип непроверенных внешних данных.
+Use `unknown` as a safe type for unvalidated external data.
 
-### 018. Исследовать `never`
+### 018. Research `never`
 
-Применять `never` для невозможных состояний, exhaustive checks и functions без нормального завершения.
+Use `never` for impossible states, exhaustive checks, and functions without normal completion.
 
-### 019. Исследовать `any`
+### 019. Research `any`
 
-Зафиксировать потерю type safety и правила изоляции unavoidable `any`.
+Record the loss of type safety and rules for isolating unavoidable `any`.
 
-### 020. Создать TypeScript safety principles
+### 020. Create TypeScript safety principles
 
-Документировать правила использования inference, annotations, assertions, unknown и runtime validation.
+Document rules for using inference, annotations, assertions, unknown, and runtime validation.
 
 ## 2. Strict compiler configuration
 
-### 021. Включить `strict`
+### 021. Enable `strict`
 
-Активировать полный набор строгих compiler checks.
+Activate the full set of strict compiler checks.
 
-### 022. Включить `strictNullChecks`
+### 022. Enable `strictNullChecks`
 
-Разделить nullable и non-nullable значения во всех backend contracts.
+Separate nullable and non-nullable values in all backend contracts.
 
-### 023. Включить `noImplicitAny`
+### 023. Enable `noImplicitAny`
 
-Запретить неявное появление `any`.
+Prohibit implicit appearance of `any`.
 
-### 024. Включить `strictFunctionTypes`
+### 024. Enable `strictFunctionTypes`
 
-Проверять function parameter variance для callbacks и handlers.
+Check function parameter variance for callbacks and handlers.
 
-### 025. Включить `strictPropertyInitialization`
+### 025. Enable `strictPropertyInitialization`
 
-Требовать корректную initialization class fields.
+Require correct initialization of class fields.
 
-### 026. Включить `useUnknownInCatchVariables`
+### 026. Enable `useUnknownInCatchVariables`
 
-Обрабатывать caught errors как `unknown`.
+Handle caught errors as `unknown`.
 
-### 027. Включить `noUncheckedIndexedAccess`
+### 027. Enable `noUncheckedIndexedAccess`
 
-Добавлять `undefined` при чтении arrays и index signatures.
+Add `undefined` when reading arrays and index signatures.
 
-### 028. Включить `exactOptionalPropertyTypes`
+### 028. Enable `exactOptionalPropertyTypes`
 
-Разделить отсутствие optional property и явное значение `undefined`.
+Separate absence of an optional property from an explicit `undefined` value.
 
-### 029. Включить `noImplicitOverride`
+### 029. Enable `noImplicitOverride`
 
-Требовать `override` при переопределении class members.
+Require `override` when overriding class members.
 
-### 030. Включить `noFallthroughCasesInSwitch`
+### 030. Enable `noFallthroughCasesInSwitch`
 
-Предотвращать непреднамеренное продолжение switch branches.
+Prevent unintended continuation between switch branches.
 
-### 031. Включить `noImplicitReturns`
+### 031. Enable `noImplicitReturns`
 
-Требовать явный return во всех control-flow paths.
+Require an explicit return in all control-flow paths.
 
-### 032. Включить `noUnusedLocals`
+### 032. Enable `noUnusedLocals`
 
-Обнаруживать неиспользуемые variables, imports и declarations.
+Detect unused variables, imports, and declarations.
 
-### 033. Включить `noUnusedParameters`
+### 033. Enable `noUnusedParameters`
 
-Обнаруживать неиспользуемые function parameters.
+Detect unused function parameters.
 
-### 034. Включить `noPropertyAccessFromIndexSignature`
+### 034. Enable `noPropertyAccessFromIndexSignature`
 
-Требовать bracket access для динамических properties.
+Require bracket access for dynamic properties.
 
-### 035. Включить `verbatimModuleSyntax`
+### 035. Enable `verbatimModuleSyntax`
 
-Разделить type-only и runtime imports.
+Separate type-only and runtime imports.
 
-### 036. Включить `isolatedModules`
+### 036. Enable `isolatedModules`
 
-Обеспечить совместимость с per-file transpilers.
+Ensure compatibility with per-file transpilers.
 
-### 037. Включить `isolatedDeclarations`
+### 037. Enable `isolatedDeclarations`
 
-Проверить возможность безопасной генерации declarations для library packages.
+Check the possibility of safely generating declarations for library packages.
 
-### 038. Настроить `moduleResolution`
+### 038. Configure `moduleResolution`
 
-Выбрать NodeNext или Bundler semantics и проверить package exports.
+Choose NodeNext or Bundler semantics and check package exports.
 
-### 039. Создать базовый strict tsconfig
+### 039. Create a base strict tsconfig
 
-Подготовить reusable configuration для всех packages репозитория.
+Prepare reusable configuration for all repository packages.
 
-### 040. Создать compiler regression suite
+### 040. Create a compiler regression suite
 
-Проверять, что ослабление strict options не проходит CI.
+Check that weakening strict options does not pass CI.
 
 ## 3. Generics
 
-### 041. Исследовать generic functions
+### 041. Research generic functions
 
-Создавать functions, сохраняющие связь типов input и output.
+Create functions that preserve the relationship between input and output types.
 
-### 042. Исследовать generic interfaces
+### 042. Research generic interfaces
 
-Моделировать repositories, handlers и serializers с параметрами типов.
+Model repositories, handlers, and serializers with type parameters.
 
-### 043. Исследовать generic classes
+### 043. Research generic classes
 
-Создавать reusable containers, services и domain abstractions.
+Create reusable containers, services, and domain abstractions.
 
-### 044. Исследовать generic type aliases
+### 044. Research generic type aliases
 
-Комбинировать unions, mappings и reusable contracts.
+Combine unions, mappings, and reusable contracts.
 
-### 045. Исследовать generic constraints
+### 045. Research generic constraints
 
-Ограничивать type parameters через `extends`.
+Restrict type parameters through `extends`.
 
-### 046. Исследовать multiple type parameters
+### 046. Research multiple type parameters
 
-Моделировать взаимосвязи entity, identifier, input и result.
+Model relationships between entity, identifier, input, and result.
 
-### 047. Исследовать generic defaults
+### 047. Research generic defaults
 
-Предоставлять безопасные значения type parameters по умолчанию.
+Provide safe default values for type parameters.
 
-### 048. Исследовать generic inference
+### 048. Research generic inference
 
-Проверить вывод type parameters из arguments, callbacks и return context.
+Check inference of type parameters from arguments, callbacks, and return context.
 
-### 049. Исследовать partial inference limitation
+### 049. Research the partial inference limitation
 
-Зафиксировать ограничения задания только части generic arguments.
+Record limitations of specifying only part of generic arguments.
 
-### 050. Реализовать curried generic API
+### 050. Implement a curried generic API
 
-Разделить phases inference для сложных typed builders.
+Separate inference phases for complex typed builders.
 
-### 051. Исследовать const type parameters
+### 051. Research const type parameters
 
-Сохранять literal structure generic arguments без обязательного `as const`.
+Preserve the literal structure of generic arguments without mandatory `as const`.
 
-### 052. Исследовать `NoInfer`
+### 052. Research `NoInfer`
 
-Запрещать нежелательное влияние отдельных arguments на generic inference.
+Prevent unwanted influence of individual arguments on generic inference.
 
-### 053. Исследовать generic parameter ordering
+### 053. Research generic parameter ordering
 
-Расположить параметры для удобной inference и defaults.
+Arrange parameters for convenient inference and defaults.
 
-### 054. Исследовать generic factory functions
+### 054. Research generic factory functions
 
-Создавать type-safe factories без потери конкретного implementation type.
+Create type-safe factories without losing the concrete implementation type.
 
-### 055. Исследовать generic callbacks
+### 055. Research generic callbacks
 
-Сохранять correlation между callback parameters и return values.
+Preserve correlation between callback parameters and return values.
 
-### 056. Исследовать higher-order generic functions
+### 056. Research higher-order generic functions
 
-Оборачивать handlers, middleware и repositories без потери signatures.
+Wrap handlers, middleware, and repositories without losing signatures.
 
-### 057. Исследовать generic constructor types
+### 057. Research generic constructor types
 
-Моделировать class factories и runtime constructors.
+Model class factories and runtime constructors.
 
-### 058. Исследовать generic static limitations
+### 058. Research generic static limitations
 
-Проверить отсутствие доступа static members к class type parameters.
+Check the absence of access from static members to class type parameters.
 
-### 059. Создать generic API design checklist
+### 059. Create a generic API design checklist
 
-Зафиксировать требования к inference, constraints, defaults и error readability.
+Record requirements for inference, constraints, defaults, and error readability.
 
-### 060. Тестировать generic contracts
+### 060. Test generic contracts
 
-Проверить valid inference и ожидаемые compile-time failures.
+Check valid inference and expected compile-time failures.
 
-## 4. Conditional types и infer
+## 4. Conditional types and infer
 
-### 061. Исследовать conditional types
+### 061. Research conditional types
 
-Выбирать тип результата на основании отношения assignability.
+Select the result type based on an assignability relationship.
 
-### 062. Исследовать distributive conditional types
+### 062. Research distributive conditional types
 
-Проверить распределение conditional type по union members.
+Check distribution of a conditional type over union members.
 
-### 063. Отключать distributivity
+### 063. Disable distributivity
 
-Использовать tuple wrapping для обработки union как единого типа.
+Use tuple wrapping to process a union as a single type.
 
-### 064. Исследовать nested conditional types
+### 064. Research nested conditional types
 
-Создавать последовательную классификацию backend contract types.
+Create sequential classification of backend contract types.
 
-### 065. Исследовать `infer`
+### 065. Research `infer`
 
-Извлекать части function, Promise, array и object types.
+Extract parts of function, Promise, array, and object types.
 
-### 066. Реализовать `UnwrapPromise`
+### 066. Implement `UnwrapPromise`
 
-Извлекать resolved value из Promise-like type.
+Extract the resolved value from a Promise-like type.
 
-### 067. Реализовать recursive Promise unwrapping
+### 067. Implement recursive Promise unwrapping
 
-Обрабатывать вложенные PromiseLike structures.
+Handle nested PromiseLike structures.
 
-### 068. Реализовать `FunctionArguments`
+### 068. Implement `FunctionArguments`
 
-Извлекать tuple parameters function type.
+Extract tuple parameters of a function type.
 
-### 069. Реализовать `FunctionResult`
+### 069. Implement `FunctionResult`
 
-Извлекать return type без использования built-in utility.
+Extract the return type without using a built-in utility.
 
-### 070. Реализовать `ConstructorArguments`
+### 070. Implement `ConstructorArguments`
 
-Извлекать parameters class constructor.
+Extract class constructor parameters.
 
-### 071. Реализовать `InstanceOf`
+### 071. Implement `InstanceOf`
 
-Извлекать instance type constructor.
+Extract the instance type of a constructor.
 
-### 072. Реализовать `ArrayElement`
+### 072. Implement `ArrayElement`
 
-Извлекать element type arrays и readonly arrays.
+Extract the element type of arrays and readonly arrays.
 
-### 073. Реализовать `AwaitedResult`
+### 073. Implement `AwaitedResult`
 
-Получать окончательный async result handler.
+Obtain the final async result of a handler.
 
-### 074. Извлекать discriminant union
+### 074. Extract a discriminant union
 
-Получать набор discriminator values из union.
+Obtain the set of discriminator values from a union.
 
-### 075. Извлекать variant по discriminant
+### 075. Extract a variant by discriminant
 
-Создать utility для выбора конкретного union member.
+Create a utility for selecting a specific union member.
 
-### 076. Исключать variant по discriminant
+### 076. Exclude a variant by discriminant
 
-Создать utility для удаления выбранного состояния.
+Create a utility for removing a selected state.
 
-### 077. Создать recursive conditional type
+### 077. Create a recursive conditional type
 
-Обработать nested configuration или serialized domain structure.
+Process nested configuration or a serialized domain structure.
 
-### 078. Исследовать recursion depth
+### 078. Research recursion depth
 
-Проверить compiler limits глубоко рекурсивных types.
+Check compiler limits for deeply recursive types.
 
-### 079. Оптимизировать conditional type
+### 079. Optimize a conditional type
 
-Сократить instantiation depth и distributive expansion.
+Reduce instantiation depth and distributive expansion.
 
-### 080. Создать conditional type test suite
+### 080. Create a conditional type test suite
 
-Проверить unions, never, any, unknown и recursive inputs.
+Check unions, never, any, unknown, and recursive inputs.
 
-## 5. Mapped types, key remapping и template literal types
+## 5. Mapped types, key remapping, and template literal types
 
-### 081. Исследовать mapped types
+### 081. Research mapped types
 
-Преобразовывать properties существующего object type.
+Transform properties of an existing object type.
 
-### 082. Реализовать собственный `Partial`
+### 082. Implement a custom `Partial`
 
-Сделать все properties optional.
+Make all properties optional.
 
-### 083. Реализовать собственный `Required`
+### 083. Implement a custom `Required`
 
-Сделать все properties обязательными.
+Make all properties required.
 
-### 084. Реализовать собственный `Readonly`
+### 084. Implement a custom `Readonly`
 
-Сделать properties неизменяемыми.
+Make properties immutable.
 
-### 085. Реализовать собственный `Pick`
+### 085. Implement a custom `Pick`
 
-Выбирать subset properties.
+Select a subset of properties.
 
-### 086. Реализовать собственный `Omit`
+### 086. Implement a custom `Omit`
 
-Исключать выбранные properties.
+Exclude selected properties.
 
-### 087. Исследовать mapping modifiers
+### 087. Research mapping modifiers
 
-Добавлять и удалять readonly и optional modifiers.
+Add and remove readonly and optional modifiers.
 
-### 088. Исследовать key remapping
+### 088. Research key remapping
 
-Преобразовывать property names через `as`.
+Transform property names through `as`.
 
-### 089. Фильтровать keys по value type
+### 089. Filter keys by value type
 
-Выбирать properties, значения которых совместимы с заданным типом.
+Select properties whose values are compatible with a specified type.
 
-### 090. Реализовать `NullableKeys`
+### 090. Implement `NullableKeys`
 
-Получать keys nullable properties.
+Obtain keys of nullable properties.
 
-### 091. Реализовать `RequiredKeys`
+### 091. Implement `RequiredKeys`
 
-Получать keys обязательных properties.
+Obtain keys of required properties.
 
-### 092. Реализовать `ReadonlyKeys`
+### 092. Implement `ReadonlyKeys`
 
-Определять readonly properties compile-time utility.
+Determine readonly properties with a compile-time utility.
 
-### 093. Исследовать template literal types
+### 093. Research template literal types
 
-Строить string unions из других literal types.
+Build string unions from other literal types.
 
-### 094. Создать typed event names
+### 094. Create typed event names
 
-Формировать значения вроде `user.created` и `project.archived`.
+Form values such as `user.created` and `project.archived`.
 
-### 095. Создать typed permission codes
+### 095. Create typed permission codes
 
-Формировать permissions в формате `resource.action`.
+Form permissions in the `resource.action` format.
 
-### 096. Создать typed configuration paths
+### 096. Create typed configuration paths
 
-Получать dot-separated paths nested configuration.
+Obtain dot-separated paths of nested configuration.
 
-### 097. Реализовать path value resolver
+### 097. Implement a path value resolver
 
-Определять value type по typed dot path.
+Determine the value type by a typed dot path.
 
-### 098. Создать typed getter
+### 098. Create a typed getter
 
-Получать nested value с проверяемым compile-time path.
+Retrieve a nested value using a compile-time-checked path.
 
-### 099. Исследовать intrinsic string types
+### 099. Research intrinsic string types
 
-Использовать `Uppercase`, `Lowercase`, `Capitalize` и `Uncapitalize`.
+Use `Uppercase`, `Lowercase`, `Capitalize`, and `Uncapitalize`.
 
-### 100. Тестировать mapped и template literal types
+### 100. Test mapped and template literal types
 
-Проверить optional, readonly, symbol keys, number keys и nested paths.
+Check optional, readonly, symbol keys, number keys, and nested paths.
 
-## 6. Variance и function type safety
 
-### 101. Исследовать covariance
+## 6. Variance and function type safety
 
-Проверить совместимость producers более конкретных значений.
+### 101. Research covariance
 
-### 102. Исследовать contravariance
+Check compatibility of producers of more specific values.
 
-Проверить совместимость consumers function parameters.
+### 102. Research contravariance
 
-### 103. Исследовать invariance
+Check compatibility of consumers of function parameters.
 
-Определить случаи, когда generic type не должен допускать замену параметра.
+### 103. Research invariance
 
-### 104. Исследовать bivariance
+Determine cases where a generic type must not allow substitution of its parameter.
 
-Разобрать special behavior methods и event handler declarations.
+### 104. Research bivariance
 
-### 105. Проверить strictFunctionTypes
+Analyze the special behavior of methods and event handler declarations.
 
-Сравнить function properties и methods.
+### 105. Check strictFunctionTypes
 
-### 106. Исследовать variance generic containers
+Compare function properties and methods.
 
-Проверить readonly и mutable collections.
+### 106. Research variance of generic containers
 
-### 107. Создать covariant Producer
+Check readonly and mutable collections.
 
-Смоделировать output-only generic contract.
+### 107. Create a covariant Producer
 
-### 108. Создать contravariant Consumer
+Model an output-only generic contract.
 
-Смоделировать input-only generic contract.
+### 108. Create a contravariant Consumer
 
-### 109. Создать invariant MutableStore
+Model an input-only generic contract.
 
-Запретить небезопасную замену entity subtype.
+### 109. Create an invariant MutableStore
 
-### 110. Исследовать variance annotations
+Prohibit unsafe substitution of an entity subtype.
 
-Использовать `in`, `out` и `in out` там, где это поддерживает ясность contracts.
+### 110. Research variance annotations
 
-### 111. Исследовать callback parameter narrowing
+Use `in`, `out`, and `in out` where they improve contract clarity.
 
-Предотвратить небезопасный handler для более широкого event union.
+### 111. Research callback parameter narrowing
 
-### 112. Создать type-safe event handler registry
+Prevent an unsafe handler for a broader event union.
 
-Сохранять связь event type и payload handler.
+### 112. Create a type-safe event handler registry
 
-### 113. Исследовать return type covariance
+Preserve the relationship between event type and payload handler.
 
-Проверить overriding functions и interface implementations.
+### 113. Research return type covariance
 
-### 114. Исследовать method parameter variance
+Check overriding functions and interface implementations.
 
-Зафиксировать потенциальную небезопасность method bivariance.
+### 114. Research method parameter variance
 
-### 115. Создать invariant branded identifier
+Record the potential unsafety of method bivariance.
 
-Не допускать смешивания IDs через variance generic parameter.
+### 115. Create an invariant branded identifier
 
-### 116. Проверить arrays variance
+Prevent mixing IDs through variance of a generic parameter.
 
-Показать различия mutable `Array<T>` и `ReadonlyArray<T>`.
+### 116. Check array variance
 
-### 117. Использовать readonly collections
+Show differences between mutable `Array<T>` and `ReadonlyArray<T>`.
 
-Предотвращать mutation через более широкий reference.
+### 117. Use readonly collections
 
-### 118. Создать variance compile-time tests
+Prevent mutation through a broader reference.
 
-Проверить допустимые и запрещённые assignments.
+### 118. Create variance compile-time tests
 
-### 119. Документировать variance в backend APIs
+Check permitted and prohibited assignments.
 
-Зафиксировать правила handlers, repositories и serializers.
+### 119. Document variance in backend APIs
 
-### 120. Создать variance anti-pattern examples
+Record rules for handlers, repositories, and serializers.
 
-Показать unsafe callbacks, mutable arrays и overly broad generics.
+### 120. Create variance anti-pattern examples
 
-## 7. Branded, opaque и nominal-like types
+Show unsafe callbacks, mutable arrays, and overly broad generics.
 
-### 121. Исследовать branded types
+## 7. Branded, opaque, and nominal-like types
 
-Добавлять phantom property для nominal-like distinction structurally identical values.
+### 121. Research branded types
 
-### 122. Создать generic `Brand`
+Add a phantom property for nominal-like distinction of structurally identical values.
 
-Реализовать reusable branded type utility.
+### 122. Create a generic `Brand`
 
-### 123. Создать `UserId`
+Implement a reusable branded type utility.
 
-Запретить смешивание user identifier с обычной строкой.
+### 123. Create `UserId`
 
-### 124. Создать `ProjectId`
+Prohibit mixing a user identifier with a regular string.
 
-Запретить передачу UserId вместо ProjectId.
+### 124. Create `ProjectId`
 
-### 125. Создать `TenantId`
+Prohibit passing UserId instead of ProjectId.
 
-Использовать отдельный type для tenant isolation boundaries.
+### 125. Create `TenantId`
 
-### 126. Создать `Email`
+Use a separate type for tenant isolation boundaries.
 
-Представлять только нормализованный и validated email.
+### 126. Create `Email`
 
-### 127. Создать `HashedPassword`
+Represent only a normalized and validated email.
 
-Не допускать передачу raw password в persistence adapter.
+### 127. Create `HashedPassword`
 
-### 128. Создать `PlainPassword`
+Prevent passing a raw password to the persistence adapter.
 
-Отделить непроверенный password input от hashed representation.
+### 128. Create `PlainPassword`
 
-### 129. Создать `AccessToken`
+Separate unvalidated password input from the hashed representation.
 
-Различать access, refresh и verification tokens.
+### 129. Create `AccessToken`
 
-### 130. Создать `RefreshToken`
+Distinguish access, refresh, and verification tokens.
 
-Запретить использование refresh token в access-token API.
+### 130. Create `RefreshToken`
 
-### 131. Создать `CorrelationId`
+Prohibit use of a refresh token in the access-token API.
 
-Отделить tracing identifier от business IDs.
+### 131. Create `CorrelationId`
 
-### 132. Создать branded integer
+Separate the tracing identifier from business IDs.
 
-Моделировать validated positive count или monetary minor units.
+### 132. Create a branded integer
 
-### 133. Реализовать brand factory
+Model a validated positive count or monetary minor units.
 
-Создавать branded value только после runtime validation.
+### 133. Implement a brand factory
 
-### 134. Запретить public brand assertions
+Create a branded value only after runtime validation.
 
-Не позволять application code использовать произвольное `as Brand`.
+### 134. Prohibit public brand assertions
 
-### 135. Исследовать opaque module pattern
+Do not allow application code to use arbitrary `as Brand`.
 
-Экспортировать type без прямого constructor доступа.
+### 135. Research the opaque module pattern
 
-### 136. Исследовать unique symbol brand
+Export a type without direct constructor access.
 
-Скрыть brand marker от внешних packages.
+### 136. Research a unique symbol brand
 
-### 137. Реализовать brand serialization
+Hide the brand marker from external packages.
 
-Преобразовывать branded values в primitive transport representation.
+### 137. Implement brand serialization
 
-### 138. Реализовать brand parsing
+Transform branded values into a primitive transport representation.
 
-Восстанавливать brand только через validated parser.
+### 138. Implement brand parsing
 
-### 139. Тестировать brand isolation
+Restore a brand only through a validated parser.
 
-Проверить невозможность смешивания identifiers compile-time.
+### 139. Test brand isolation
 
-### 140. Документировать branded type boundaries
+Check the compile-time impossibility of mixing identifiers.
 
-Зафиксировать создание, validation, serialization и persistence branded values.
+### 140. Document branded type boundaries
 
-## 8. Domain modeling через type system
+Record creation, validation, serialization, and persistence of branded values.
 
-### 141. Исследовать discriminated unions
+## 8. Domain modeling through the type system
 
-Моделировать domain states через общий literal discriminator.
+### 141. Research discriminated unions
 
-### 142. Создать User state union
+Model domain states through a common literal discriminator.
 
-Разделить pending, active, suspended и deleted states.
+### 142. Create a User state union
 
-### 143. Создать Payment state union
+Separate pending, active, suspended, and deleted states.
 
-Разделить pending, authorized, succeeded и failed variants.
+### 143. Create a Payment state union
 
-### 144. Реализовать exhaustive switch
+Separate pending, authorized, succeeded, and failed variants.
 
-Использовать `assertNever` для проверки всех union variants.
+### 144. Implement an exhaustive switch
 
-### 145. Исключить impossible states
+Use `assertNever` to check all union variants.
 
-Не использовать набор независимых booleans для mutually exclusive states.
+### 145. Exclude impossible states
 
-### 146. Создать state-specific properties
+Do not use a set of independent booleans for mutually exclusive states.
 
-Разрешать `failureReason` только failed variant.
+### 146. Create state-specific properties
 
-### 147. Создать type-safe state transitions
+Allow `failureReason` only in the failed variant.
 
-Ограничивать input state и output state конкретной transition function.
+### 147. Create type-safe state transitions
 
-### 148. Исследовать typestate pattern
+Restrict the input state and output state of a specific transition function.
 
-Кодировать разрешённые operations в generic state parameter.
+### 148. Research the typestate pattern
 
-### 149. Создать DraftEntity
+Encode allowed operations in a generic state parameter.
 
-Разрешать изменение данных только до перехода в Published state.
+### 149. Create DraftEntity
 
-### 150. Создать PersistedEntity
+Allow data modification only before transition to the Published state.
 
-Разделить новый domain object и entity с assigned identifier.
+### 150. Create PersistedEntity
 
-### 151. Создать Loaded relation state
+Separate a new domain object from an entity with an assigned identifier.
 
-Различать entity с загруженными и незагруженными relations.
+### 151. Create a Loaded relation state
 
-### 152. Исследовать phantom types
+Distinguish an entity with loaded and unloaded relations.
 
-Добавлять compile-time state без runtime data.
+### 152. Research phantom types
 
-### 153. Создать validated input state
+Add compile-time state without runtime data.
 
-Разделить RawInput и ValidatedInput generic markers.
+### 153. Create a validated input state
 
-### 154. Создать authorized command state
+Separate RawInput and ValidatedInput generic markers.
 
-Не выполнять handler до получения compile-time-marked authorization result.
+### 154. Create an authorized command state
 
-### 155. Исследовать smart constructors
+Do not execute the handler before obtaining a compile-time-marked authorization result.
 
-Создавать domain values только через validating factory.
+### 155. Research smart constructors
 
-### 156. Исследовать value objects
+Create domain values only through a validating factory.
 
-Моделировать immutable validated domain values.
+### 156. Research value objects
 
-### 157. Использовать readonly domain structures
+Model immutable validated domain values.
 
-Запретить mutation state вне aggregate operations.
+### 157. Use readonly domain structures
 
-### 158. Реализовать domain command union
+Prohibit state mutation outside aggregate operations.
 
-Создать строгие contracts для всех aggregate commands.
+### 158. Implement a domain command union
 
-### 159. Реализовать domain event union
+Create strict contracts for all aggregate commands.
 
-Связать event type, version и payload.
+### 159. Implement a domain event union
 
-### 160. Тестировать impossible states
+Link event type, version, and payload.
 
-Добавить compile-time tests на запрещённые combinations.
+### 160. Test impossible states
 
-## 9. Result и Error models
+Add compile-time tests for prohibited combinations.
 
-### 161. Спроектировать `Result<T, E>`
+## 9. Result and Error models
 
-Создать discriminated union success и failure.
+### 161. Design `Result<T, E>`
 
-### 162. Реализовать `ok`
+Create a discriminated union of success and failure.
 
-Создавать success variant с typed value.
+### 162. Implement `ok`
 
-### 163. Реализовать `err`
+Create a success variant with a typed value.
 
-Создавать failure variant с typed error.
+### 163. Implement `err`
 
-### 164. Реализовать type guards Result
+Create a failure variant with a typed error.
 
-Добавить `isOk` и `isErr` с корректным narrowing.
+### 164. Implement Result type guards
 
-### 165. Реализовать `map`
+Add `isOk` and `isErr` with correct narrowing.
 
-Преобразовывать success value без изменения error.
+### 165. Implement `map`
 
-### 166. Реализовать `mapError`
+Transform the success value without changing the error.
 
-Преобразовывать error без изменения success value.
+### 166. Implement `mapError`
 
-### 167. Реализовать `flatMap`
+Transform the error without changing the success value.
 
-Комбинировать последовательные operations, возвращающие Result.
+### 167. Implement `flatMap`
 
-### 168. Реализовать `match`
+Combine sequential operations that return Result.
 
-Обрабатывать success и failure exhaustive callbacks.
+### 168. Implement `match`
 
-### 169. Реализовать `unwrapOr`
+Handle success and failure with exhaustive callbacks.
 
-Возвращать fallback value без exception.
+### 169. Implement `unwrapOr`
 
-### 170. Реализовать `combine`
+Return a fallback value without an exception.
 
-Объединять несколько Results в один typed result.
+### 170. Implement `combine`
 
-### 171. Реализовать async Result helpers
+Combine multiple Results into one typed result.
 
-Поддержать Promise<Result<T, E>> composition.
+### 171. Implement async Result helpers
 
-### 172. Создать `AsyncResult<T, E>`
+Support composition of Promise<Result<T, E>>.
 
-Определить стандартный alias для asynchronous use cases.
+### 172. Create `AsyncResult<T, E>`
 
-### 173. Сравнить Result и exceptions
+Define a standard alias for asynchronous use cases.
 
-Зафиксировать boundaries expected domain failures и unexpected programmer errors.
+### 173. Compare Result and exceptions
 
-### 174. Создать base DomainError
+Record boundaries between expected domain failures and unexpected programmer errors.
 
-Добавить stable code, message и metadata contract.
+### 174. Create a base DomainError
 
-### 175. Создать domain-specific error unions
+Add a stable code, message, and metadata contract.
 
-Разделить UserError, ProjectError и PersistenceError.
+### 175. Create domain-specific error unions
 
-### 176. Создать error code literal unions
+Separate UserError, ProjectError, and PersistenceError.
 
-Запретить произвольные string codes.
+### 176. Create error code literal unions
 
-### 177. Реализовать error mapping
+Prohibit arbitrary string codes.
 
-Преобразовывать infrastructure errors в application errors.
+### 177. Implement error mapping
 
-### 178. Реализовать HTTP error mapping
+Transform infrastructure errors into application errors.
 
-Преобразовывать application error union в status и response contract.
+### 178. Implement HTTP error mapping
 
-### 179. Обрабатывать unknown exceptions
+Transform an application error union into a status and response contract.
 
-Нормализовать `unknown` без unsafe casts.
+### 179. Handle unknown exceptions
 
-### 180. Тестировать Result и Error contracts
+Normalize `unknown` without unsafe casts.
 
-Проверить inference, narrowing, composition и exhaustive error handling.
+### 180. Test Result and Error contracts
+
+Check inference, narrowing, composition, and exhaustive error handling.
 
 ## 10. Type-safe configuration
 
-### 181. Спроектировать ConfigSchema
+### 181. Design ConfigSchema
 
-Определить типы server, database, Redis, auth и observability configuration.
+Define types for server, database, Redis, auth, and observability configuration.
 
-### 182. Разделить raw environment и validated config
+### 182. Separate raw environment and validated config
 
-Не использовать `process.env` напрямую за пределами bootstrap.
+Do not use `process.env` directly outside bootstrap.
 
-### 183. Создать raw environment type
+### 183. Create a raw environment type
 
-Моделировать внешние values как `string | undefined`.
+Model external values as `string | undefined`.
 
-### 184. Реализовать runtime config parser
+### 184. Implement a runtime config parser
 
-Проверять values через Zod, Valibot или собственный parser.
+Validate values through Zod, Valibot, or a custom parser.
 
-### 185. Выводить тип из runtime schema
+### 185. Infer the type from the runtime schema
 
-Не дублировать вручную schema и TypeScript interface.
+Do not duplicate the schema and TypeScript interface manually.
 
-### 186. Создать branded port number
+### 186. Create a branded port number
 
-Проверять диапазон network port.
+Validate the network port range.
 
-### 187. Создать branded URL
+### 187. Create a branded URL
 
-Проверять protocol и допустимые origins.
+Validate the protocol and allowed origins.
 
-### 188. Создать duration parser
+### 188. Create a duration parser
 
-Преобразовывать textual duration в branded milliseconds.
+Transform a textual duration into branded milliseconds.
 
-### 189. Создать byte-size parser
+### 189. Create a byte-size parser
 
-Преобразовывать `10MB` в validated byte count.
+Transform `10MB` into a validated byte count.
 
-### 190. Создать enum config parser
+### 190. Create an enum config parser
 
-Ограничивать environment mode literal union.
+Restrict environment mode to a literal union.
 
-### 191. Реализовать nested configuration
+### 191. Implement nested configuration
 
-Группировать settings по infrastructure component.
+Group settings by infrastructure component.
 
-### 192. Реализовать immutable config
+### 192. Implement immutable config
 
-Экспортировать deep readonly validated structure.
+Export a deep readonly validated structure.
 
-### 193. Реализовать typed config paths
+### 193. Implement typed config paths
 
-Получать значение по проверяемому dot-separated path.
+Retrieve a value by a checked dot-separated path.
 
-### 194. Создать ConfigPort
+### 194. Create ConfigPort
 
-Ограничить modules только нужным subset configuration.
+Restrict modules to only the required subset of configuration.
 
-### 195. Разделить secret и public config
+### 195. Separate secret and public config
 
-Не позволять secret values попадать в client-safe contract.
+Do not allow secret values to enter a client-safe contract.
 
-### 196. Создать Secret branded type
+### 196. Create a Secret branded type
 
-Помечать значения, запрещённые для logging и serialization.
+Mark values prohibited from logging and serialization.
 
-### 197. Реализовать config redaction
+### 197. Implement config redaction
 
-Преобразовывать secret fields в безопасное diagnostic representation.
+Transform secret fields into a safe diagnostic representation.
 
-### 198. Реализовать environment-specific refinement
+### 198. Implement environment-specific refinement
 
-Проверять обязательные production-only settings.
+Validate mandatory production-only settings.
 
-### 199. Создать config compile-time tests
+### 199. Create config compile-time tests
 
-Проверить paths, module subsets и secret separation.
+Check paths, module subsets, and secret separation.
 
-### 200. Создать config runtime tests
+### 200. Create config runtime tests
 
-Проверить missing, malformed и conflicting environment values.
+Check missing, malformed, and conflicting environment values.
+
 
 ## 11. Typed repositories
 
-### 201. Спроектировать `Repository<TEntity, TId>`
+### 201. Design `Repository<TEntity, TId>`
 
-Определить базовые операции без привязки к ORM.
+Define basic operations without binding to an ORM.
 
-### 202. Разделить domain entity и persistence row
+### 202. Separate the domain entity and persistence row
 
-Не возвращать database records напрямую из repository port.
+Do not return database records directly from the repository port.
 
-### 203. Создать typed entity mapper
+### 203. Create a typed entity mapper
 
-Преобразовывать persistence model в domain entity и обратно.
+Transform the persistence model into a domain entity and back.
 
-### 204. Типизировать `findById`
+### 204. Type `findById`
 
-Связать entity и branded identifier.
+Link the entity and branded identifier.
 
-### 205. Типизировать `save`
+### 205. Type `save`
 
-Разделить insert нового entity и update persisted entity.
+Separate insertion of a new entity and update of a persisted entity.
 
-### 206. Создать `NewEntity` type
+### 206. Create the `NewEntity` type
 
-Исключать generated fields из create input.
+Exclude generated fields from create input.
 
-### 207. Создать `PersistedEntity` type
+### 207. Create the `PersistedEntity` type
 
-Гарантировать наличие ID, version и timestamps.
+Guarantee the presence of ID, version, and timestamps.
 
-### 208. Создать `EntityPatch`
+### 208. Create `EntityPatch`
 
-Разрешать изменение только mutable fields.
+Allow modification of mutable fields only.
 
-### 209. Исключить immutable fields
+### 209. Exclude immutable fields
 
-Запретить update ID, ownerId и createdAt compile-time.
+Prohibit updating ID, ownerId, and createdAt at compile time.
 
-### 210. Создать typed select projection
+### 210. Create a typed select projection
 
-Возвращать только выбранные entity fields.
+Return only selected entity fields.
 
-### 211. Создать projection result type
+### 211. Create a projection result type
 
-Выводить output shape из readonly tuple selected keys.
+Infer the output shape from a readonly tuple of selected keys.
 
-### 212. Создать typed filter operators
+### 212. Create typed filter operators
 
-Ограничивать operators типом column value.
+Restrict operators by the column value type.
 
-### 213. Создать equality filter
+### 213. Create an equality filter
 
-Поддерживать точное сравнение совместимого value.
+Support exact comparison with a compatible value.
 
-### 214. Создать range filter
+### 214. Create a range filter
 
-Разрешать gt, gte, lt и lte только ordered values.
+Allow gt, gte, lt, and lte only for ordered values.
 
-### 215. Создать text filter
+### 215. Create a text filter
 
-Разрешать contains и prefix только string fields.
+Allow contains and prefix only for string fields.
 
-### 216. Создать nullable filter
+### 216. Create a nullable filter
 
-Поддерживать `isNull` только nullable fields.
+Support `isNull` only for nullable fields.
 
-### 217. Создать typed sorting
+### 217. Create typed sorting
 
-Разрешать только sortable entity fields.
+Allow only sortable entity fields.
 
-### 218. Создать typed pagination
+### 218. Create typed pagination
 
-Разделить offset и cursor pagination contracts.
+Separate offset and cursor pagination contracts.
 
-### 219. Создать branded cursor
+### 219. Create a branded cursor
 
-Не принимать cursor одного query contract в другом.
+Do not accept a cursor from one query contract in another.
 
-### 220. Тестировать repository contracts
+### 220. Test repository contracts
 
-Проверить IDs, filters, projections, patches и cursor isolation.
+Check IDs, filters, projections, patches, and cursor isolation.
 
-## 12. Typed query builders и persistence adapters
+## 12. Typed query builders and persistence adapters
 
-### 221. Спроектировать query specification
+### 221. Design a query specification
 
-Моделировать filter, order, projection и pagination единым generic contract.
+Model filter, order, projection, and pagination with a single generic contract.
 
-### 222. Создать typed column metadata
+### 222. Create typed column metadata
 
-Связать domain property, persistence column и supported operators.
+Link the domain property, persistence column, and supported operators.
 
-### 223. Реализовать filter compiler
+### 223. Implement a filter compiler
 
-Преобразовывать typed filter AST в ORM или SQL conditions.
+Transform a typed filter AST into ORM or SQL conditions.
 
-### 224. Создать typed predicate AST
+### 224. Create a typed predicate AST
 
-Моделировать AND, OR, NOT и comparison nodes.
+Model AND, OR, NOT, and comparison nodes.
 
-### 225. Ограничить operator по value type
+### 225. Restrict the operator by value type
 
-Не позволять text search numeric field.
+Do not allow text search on a numeric field.
 
-### 226. Реализовать typed joins
+### 226. Implement typed joins
 
-Связывать relation keys и result shape.
+Link relation keys and the result shape.
 
-### 227. Создать relation metadata
+### 227. Create relation metadata
 
-Описывать one-to-one, one-to-many и optional relations.
+Describe one-to-one, one-to-many, and optional relations.
 
-### 228. Типизировать eager loading
+### 228. Type eager loading
 
-Выводить loaded relation shape из include specification.
+Infer the loaded relation shape from the include specification.
 
-### 229. Разделить loaded и unloaded relations
+### 229. Separate loaded and unloaded relations
 
-Не разрешать доступ к relation без явного include.
+Do not allow access to a relation without an explicit include.
 
-### 230. Создать typed aggregate queries
+### 230. Create typed aggregate queries
 
-Выводить count, sum, min, max и group result.
+Infer count, sum, min, max, and group results.
 
-### 231. Ограничить sum numeric fields
+### 231. Restrict sum to numeric fields
 
-Запретить aggregation несовместимых column types.
+Prohibit aggregation of incompatible column types.
 
-### 232. Создать typed group-by result
+### 232. Create a typed group-by result
 
-Связать grouped keys и aggregate aliases.
+Link grouped keys and aggregate aliases.
 
-### 233. Создать typed raw query wrapper
+### 233. Create a typed raw query wrapper
 
-Требовать явный runtime parser результата.
+Require an explicit runtime parser for the result.
 
-### 234. Запретить unsafe ORM casts
+### 234. Prohibit unsafe ORM casts
 
-Не использовать `as Entity` для database result.
+Do not use `as Entity` for a database result.
 
-### 235. Создать database error union
+### 235. Create a database error union
 
-Моделировать unique violation, foreign key violation и serialization failure.
+Model unique violation, foreign key violation, and serialization failure.
 
-### 236. Маппировать SQLSTATE в typed errors
+### 236. Map SQLSTATE to typed errors
 
-Не анализировать текст database error message.
+Do not analyze database error message text.
 
-### 237. Создать optimistic version contract
+### 237. Create an optimistic version contract
 
-Типизировать conditional update по entity version.
+Type a conditional update by entity version.
 
-### 238. Создать repository capability types
+### 238. Create repository capability types
 
-Разделить read-only, writable и transactional repositories.
+Separate read-only, writable, and transactional repositories.
 
-### 239. Реализовать in-memory repository
+### 239. Implement an in-memory repository
 
-Соблюсти тот же generic contract для unit tests.
+Maintain the same generic contract for unit tests.
 
-### 240. Запустить contract tests adapters
+### 240. Run adapter contract tests
 
-Проверить одинаковую семантику in-memory и PostgreSQL implementations.
+Check identical semantics of in-memory and PostgreSQL implementations.
 
-## 13. Transactions и Unit of Work
+## 13. Transactions and Unit of Work
 
-### 241. Спроектировать `TransactionContext`
+### 241. Design `TransactionContext`
 
-Создать opaque type, действительный только внутри transaction callback.
+Create an opaque type valid only inside a transaction callback.
 
-### 242. Создать `TransactionPort`
+### 242. Create `TransactionPort`
 
-Принимать callback с transaction-scoped dependencies.
+Accept a callback with transaction-scoped dependencies.
 
-### 243. Типизировать transaction callback result
+### 243. Type the transaction callback result
 
-Сохранять exact success и error types use case.
+Preserve the exact success and error types of the use case.
 
-### 244. Создать transactional repository
+### 244. Create a transactional repository
 
-Требовать TransactionContext для mutation operations.
+Require TransactionContext for mutation operations.
 
-### 245. Запретить использование transaction после callback
+### 245. Prohibit transaction use after the callback
 
-Применить typestate или runtime invalidation.
+Apply typestate or runtime invalidation.
 
-### 246. Создать UnitOfWork generic contract
+### 246. Create a generic UnitOfWork contract
 
-Связать набор repositories одним transaction context.
+Link a set of repositories with one transaction context.
 
-### 247. Выводить repositories из UnitOfWork
+### 247. Infer repositories from UnitOfWork
 
-Не дублировать типы transaction-scoped adapters.
+Do not duplicate types of transaction-scoped adapters.
 
-### 248. Типизировать isolation level
+### 248. Type the isolation level
 
-Ограничить допустимые PostgreSQL isolation values.
+Restrict allowed PostgreSQL isolation values.
 
-### 249. Типизировать retry policy
+### 249. Type the retry policy
 
-Разделить retryable и non-retryable transaction errors.
+Separate retryable and non-retryable transaction errors.
 
-### 250. Создать serialization failure type
+### 250. Create a serialization failure type
 
-Моделировать SQLSTATE `40001` отдельным error variant.
+Model SQLSTATE `40001` as a separate error variant.
 
-### 251. Создать deadlock error type
+### 251. Create a deadlock error type
 
-Моделировать SQLSTATE `40P01` отдельным error variant.
+Model SQLSTATE `40P01` as a separate error variant.
 
-### 252. Реализовать transaction retry helper
+### 252. Implement a transaction retry helper
 
-Сохранять typed result и error union после retries.
+Preserve the typed result and error union after retries.
 
-### 253. Запретить external side effects в retried callback
+### 253. Prohibit external side effects in a retried callback
 
-Добавить architectural contract и lint rule.
+Add an architectural contract and lint rule.
 
-### 254. Создать after-commit callbacks
+### 254. Create after-commit callbacks
 
-Планировать side effects только после успешного commit.
+Schedule side effects only after a successful commit.
 
-### 255. Создать typed outbox writer
+### 255. Create a typed outbox writer
 
-Связать integration event union и transaction context.
+Link the integration event union and transaction context.
 
-### 256. Типизировать transaction state
+### 256. Type transaction state
 
-Разделить active, committed и rolled-back states.
+Separate active, committed, and rolled-back states.
 
-### 257. Создать savepoint API
+### 257. Create a savepoint API
 
-Возвращать typed nested transaction result.
+Return a typed nested transaction result.
 
-### 258. Ограничить nested transaction semantics
+### 258. Restrict nested transaction semantics
 
-Документировать savepoint вместо независимой transaction.
+Document savepoints instead of an independent transaction.
 
-### 259. Тестировать transaction types
+### 259. Test transaction types
 
-Проверить scope leakage, retries и repository access.
+Check scope leakage, retries, and repository access.
 
-### 260. Тестировать transaction runtime behavior
+### 260. Test transaction runtime behavior
 
-Проверить commit, rollback, deadlock и after-commit callbacks.
+Check commit, rollback, deadlock, and after-commit callbacks.
 
 ## 14. Strict application contracts
 
-### 261. Спроектировать `Command<TType, TPayload>`
+### 261. Design `Command<TType, TPayload>`
 
-Связать command name и payload.
+Link the command name and payload.
 
-### 262. Спроектировать `Query<TType, TPayload, TResult>`
+### 262. Design `Query<TType, TPayload, TResult>`
 
-Связать query input и expected result.
+Link query input and expected result.
 
-### 263. Создать command union
+### 263. Create a command union
 
-Собрать все application commands в discriminated union.
+Combine all application commands into a discriminated union.
 
-### 264. Создать query union
+### 264. Create a query union
 
-Собрать все application queries в discriminated union.
+Combine all application queries into a discriminated union.
 
-### 265. Создать typed command handler
+### 265. Create a typed command handler
 
-Выводить конкретный command variant по type.
+Infer a specific command variant by type.
 
-### 266. Создать typed query handler
+### 266. Create a typed query handler
 
-Выводить input и result из query contract.
+Infer input and result from the query contract.
 
-### 267. Создать handler registry
+### 267. Create a handler registry
 
-Гарантировать наличие handler для каждого command type.
+Guarantee the presence of a handler for each command type.
 
-### 268. Запретить duplicate handlers
+### 268. Prohibit duplicate handlers
 
-Обнаруживать повторную регистрацию compile-time или bootstrap validation.
+Detect duplicate registration at compile time or through bootstrap validation.
 
-### 269. Создать typed dispatcher
+### 269. Create a typed dispatcher
 
-Возвращать правильный Result для переданного command.
+Return the correct Result for the supplied command.
 
-### 270. Создать middleware contract
+### 270. Create a middleware contract
 
-Сохранять типы command, context и result через middleware chain.
+Preserve command, context, and result types through the middleware chain.
 
-### 271. Создать ApplicationContext
+### 271. Create ApplicationContext
 
-Типизировать actor, tenant, request и transaction metadata.
+Type actor, tenant, request, and transaction metadata.
 
-### 272. Создать capability-based context
+### 272. Create a capability-based context
 
-Предоставлять handler только необходимые capabilities.
+Provide the handler with only the required capabilities.
 
-### 273. Разделить authenticated и anonymous context
+### 273. Separate authenticated and anonymous context
 
-Не использовать optional userId для всех use cases.
+Do not use an optional userId for all use cases.
 
-### 274. Создать authorized context
+### 274. Create an authorized context
 
-Представлять результат успешной access check отдельным type.
+Represent the result of a successful access check as a separate type.
 
-### 275. Создать validated command
+### 275. Create a validated command
 
-Отделить transport DTO от application command.
+Separate the transport DTO from the application command.
 
-### 276. Реализовать command factory
+### 276. Implement a command factory
 
-Выполнять validation и brand creation на boundary.
+Perform validation and brand creation at the boundary.
 
-### 277. Создать use-case result union
+### 277. Create a use-case result union
 
-Моделировать все expected outcomes конкретной operation.
+Model all expected outcomes of a specific operation.
 
-### 278. Реализовать exhaustive result mapping
+### 278. Implement exhaustive result mapping
 
-Требовать обработку каждого domain error на delivery layer.
+Require handling of every domain error at the delivery layer.
 
-### 279. Тестировать application contracts
+### 279. Test application contracts
 
-Проверить handler coverage, dispatcher inference и context requirements.
+Check handler coverage, dispatcher inference, and context requirements.
 
-### 280. Документировать use-case boundary
+### 280. Document the use-case boundary
 
-Зафиксировать transport, validation, authorization и domain transitions.
+Record transport, validation, authorization, and domain transitions.
 
-## 15. HTTP API contracts и runtime validation
+## 15. HTTP API contracts and runtime validation
 
-### 281. Разделить Request DTO и domain model
+### 281. Separate Request DTO and domain model
 
-Не использовать domain entity как HTTP input или response.
+Do not use a domain entity as HTTP input or response.
 
-### 282. Создать runtime request schemas
+### 282. Create runtime request schemas
 
-Проверять body, query, params и headers.
+Validate body, query, params, and headers.
 
-### 283. Выводить DTO types из schemas
+### 283. Infer DTO types from schemas
 
-Не поддерживать дублирующиеся schema и interface вручную.
+Do not manually maintain duplicate schemas and interfaces.
 
-### 284. Создать typed route definition
+### 284. Create a typed route definition
 
-Связать method, path, params, query, body и response.
+Link method, path, params, query, body, and response.
 
-### 285. Извлекать path parameters
+### 285. Extract path parameters
 
-Получать parameter names из template literal route path.
+Obtain parameter names from a template literal route path.
 
-### 286. Типизировать route handler
+### 286. Type the route handler
 
-Выводить context на основании route definition.
+Infer context based on the route definition.
 
-### 287. Создать response status map
+### 287. Create a response status map
 
-Связать HTTP status codes с конкретными response payloads.
+Link HTTP status codes to specific response payloads.
 
-### 288. Запретить недокументированный status
+### 288. Prohibit an undocumented status
 
-Не позволять handler возвращать отсутствующий в contract status.
+Do not allow the handler to return a status absent from the contract.
 
-### 289. Создать typed error response
+### 289. Create a typed error response
 
-Связать application error code и HTTP response schema.
+Link the application error code and HTTP response schema.
 
-### 290. Реализовать typed controller adapter
+### 290. Implement a typed controller adapter
 
-Преобразовывать transport input в application command.
+Transform transport input into an application command.
 
-### 291. Создать typed middleware context augmentation
+### 291. Create typed middleware context augmentation
 
-Добавлять authenticated user и request metadata без unsafe declaration merging.
+Add the authenticated user and request metadata without unsafe declaration merging.
 
-### 292. Типизировать pagination query
+### 292. Type the pagination query
 
-Проверять limit, cursor, sort и filters.
+Validate limit, cursor, sort, and filters.
 
-### 293. Типизировать HTTP headers
+### 293. Type HTTP headers
 
-Ограничивать known headers и normalized values.
+Restrict known headers and normalized values.
 
-### 294. Создать typed cookies contract
+### 294. Create a typed cookies contract
 
-Разделить access, refresh и CSRF cookies.
+Separate access, refresh, and CSRF cookies.
 
-### 295. Создать OpenAPI schema generation
+### 295. Create OpenAPI schema generation
 
-Генерировать specification из runtime contracts.
+Generate the specification from runtime contracts.
 
-### 296. Проверять OpenAPI compatibility
+### 296. Check OpenAPI compatibility
 
-Обнаруживать breaking changes response и request schemas.
+Detect breaking changes in response and request schemas.
 
-### 297. Создать typed API client
+### 297. Create a typed API client
 
-Генерировать client methods из route contracts.
+Generate client methods from route contracts.
 
-### 298. Тестировать client-server compatibility
+### 298. Test client-server compatibility
 
-Проверять одинаковый contract на обеих сторонах.
+Check the same contract on both sides.
 
-### 299. Создать contract fuzz tests
+### 299. Create contract fuzz tests
 
-Генерировать malformed payloads по schema boundaries.
+Generate malformed payloads at schema boundaries.
 
-### 300. Документировать runtime validation boundary
+### 300. Document the runtime validation boundary
 
-Зафиксировать переход `unknown → parsed DTO → domain value`.
+Record the transition `unknown → parsed DTO → domain value`.
 
-## 16. Events, messaging и asynchronous contracts
 
-### 301. Спроектировать `DomainEvent<TType, TPayload>`
+## 16. Events, messaging, and asynchronous contracts
 
-Связать event type и immutable payload.
+### 301. Design `DomainEvent<TType, TPayload>`
 
-### 302. Спроектировать `IntegrationEvent`
+Link the event type and immutable payload.
 
-Добавить version, eventId, occurredAt и correlation metadata.
+### 302. Design `IntegrationEvent`
 
-### 303. Создать event catalog type
+Add version, eventId, occurredAt, and correlation metadata.
 
-Сопоставить event name и payload schema.
+### 303. Create an event catalog type
 
-### 304. Создать typed publisher
+Map the event name to the payload schema.
 
-Принимать только известный event type с соответствующим payload.
+### 304. Create a typed publisher
 
-### 305. Создать typed subscriber
+Accept only a known event type with the corresponding payload.
 
-Выводить payload handler из event type.
+### 305. Create a typed subscriber
 
-### 306. Создать event handler map
+Infer the payload handler from the event type.
 
-Требовать обработчики выбранного event subset.
+### 306. Create an event handler map
 
-### 307. Реализовать multi-handler registry
+Require handlers for the selected event subset.
 
-Поддержать несколько subscribers одного event.
+### 307. Implement a multi-handler registry
 
-### 308. Создать versioned event union
+Support multiple subscribers for one event.
 
-Разделить `user.created.v1` и `user.created.v2`.
+### 308. Create a versioned event union
 
-### 309. Типизировать event upcaster
+Separate `user.created.v1` and `user.created.v2`.
 
-Связать конкретную старую версию с новой.
+### 309. Type the event upcaster
 
-### 310. Создать runtime event schemas
+Link a specific old version to a new one.
 
-Проверять envelope и payload после broker delivery.
+### 310. Create runtime event schemas
 
-### 311. Выводить event type из schema registry
+Validate the envelope and payload after broker delivery.
 
-Не дублировать broker contracts вручную.
+### 311. Infer the event type from the schema registry
 
-### 312. Создать typed routing keys
+Do not duplicate broker contracts manually.
 
-Формировать RabbitMQ routing key из event catalog.
+### 312. Create typed routing keys
 
-### 313. Создать typed Kafka topics
+Form a RabbitMQ routing key from the event catalog.
 
-Связать topic, key и value contracts.
+### 313. Create typed Kafka topics
 
-### 314. Создать typed Redis jobs
+Link topic, key, and value contracts.
 
-Связать job name, payload и result.
+### 314. Create typed Redis jobs
 
-### 315. Создать typed retry metadata
+Link job name, payload, and result.
 
-Разделить original event и delivery attempt information.
+### 315. Create typed retry metadata
 
-### 316. Создать typed dead-letter record
+Separate the original event from delivery attempt information.
 
-Сохранять known event contract и normalized failure.
+### 316. Create a typed dead-letter record
 
-### 317. Создать idempotency key type
+Store a known event contract and normalized failure.
 
-Связать key с конкретным command или event family.
+### 317. Create an idempotency key type
 
-### 318. Типизировать outbox records
+Link the key to a specific command or event family.
 
-Сохранять event type и serialized payload correlation.
+### 318. Type outbox records
 
-### 319. Тестировать messaging contracts
+Store event type and serialized payload correlation.
 
-Проверить publishers, handlers, versions и incompatible payloads.
+### 319. Test messaging contracts
 
-### 320. Создать broker adapter contract tests
+Check publishers, handlers, versions, and incompatible payloads.
 
-Проверить сохранение typed semantics RabbitMQ, Kafka и in-memory adapters.
+### 320. Create broker adapter contract tests
 
-## 17. Authorization и security type patterns
+Check preservation of typed semantics in RabbitMQ, Kafka, and in-memory adapters.
 
-### 321. Создать typed permission codes
+## 17. Authorization and security type patterns
 
-Формировать `resource.action` из resource и action unions.
+### 321. Create typed permission codes
 
-### 322. Создать `PermissionSet<T>`
+Form `resource.action` from resource and action unions.
 
-Ограничивать набор permissions конкретным application module.
+### 322. Create `PermissionSet<T>`
 
-### 323. Создать typed role definition
+Restrict the permission set to a specific application module.
 
-Проверять permissions при declaration роли.
+### 323. Create a typed role definition
 
-### 324. Создать resource-action matrix
+Validate permissions when declaring a role.
 
-Запретить несуществующие combinations вроде `invoice.deploy`.
+### 324. Create a resource-action matrix
 
-### 325. Создать authorization request type
+Prohibit nonexistent combinations such as `invoice.deploy`.
 
-Связать subject, action и resource type.
+### 325. Create an authorization request type
 
-### 326. Создать authorization decision union
+Link subject, action, and resource type.
 
-Разделить allow и deny с reason code.
+### 326. Create an authorization decision union
 
-### 327. Создать `Authorized<TAction, TResource>`
+Separate allow and deny with a reason code.
 
-Представлять доказательство успешной authorization.
+### 327. Create `Authorized<TAction, TResource>`
 
-### 328. Требовать authorization proof
+Represent proof of successful authorization.
 
-Принимать critical application operation только с подходящим proof type.
+### 328. Require authorization proof
 
-### 329. Ограничить lifetime authorization proof
+Accept a critical application operation only with an appropriate proof type.
 
-Не сериализовать и не сохранять proof между requests.
+### 329. Limit the lifetime of authorization proof
 
-### 330. Создать typed API key scopes
+Do not serialize or store proof between requests.
 
-Ограничивать scopes известным permission union.
+### 330. Create typed API key scopes
 
-### 331. Создать token claims schema
+Restrict scopes to a known permission union.
 
-Проверять external JWT claims во время выполнения.
+### 331. Create a token claims schema
 
-### 332. Создать branded verified token
+Validate external JWT claims at runtime.
 
-Разделить raw token и cryptographically verified claims.
+### 332. Create a branded verified token
 
-### 333. Создать redacted secret type
+Separate a raw token from cryptographically verified claims.
 
-Предотвращать случайную сериализацию sensitive values.
+### 333. Create a redacted secret type
 
-### 334. Создать safe logger metadata type
+Prevent accidental serialization of sensitive values.
 
-Исключать поля, помеченные Secret.
+### 334. Create a safe logger metadata type
 
-### 335. Создать public response projection
+Exclude fields marked Secret.
 
-Удалять internal и sensitive fields compile-time mapping.
+### 335. Create a public response projection
 
-### 336. Создать PII field marker
+Remove internal and sensitive fields through compile-time mapping.
 
-Отделить fields с ограничениями logging и export.
+### 336. Create a PII field marker
 
-### 337. Создать sanitized type transformation
+Separate fields with logging and export restrictions.
 
-Преобразовывать PII и Secret fields в redacted representation.
+### 337. Create a sanitized type transformation
 
-### 338. Тестировать security contracts
+Transform PII and Secret fields into a redacted representation.
 
-Проверить permissions, proofs, verified tokens и redaction.
+### 338. Test security contracts
 
-### 339. Создать security lint rules
+Check permissions, proofs, verified tokens, and redaction.
 
-Запретить raw token logging и unsafe secret casts.
+### 339. Create security lint rules
 
-### 340. Документировать пределы type-level security
+Prohibit raw token logging and unsafe secret casts.
 
-Зафиксировать необходимость runtime authorization и cryptographic checks.
+### 340. Document the limits of type-level security
+
+Record the need for runtime authorization and cryptographic checks.
 
 ## 18. Type-level testing
 
-### 341. Подключить type assertion library
+### 341. Add a type assertion library
 
-Использовать `expectTypeOf`, `tsd` или собственные compile-time utilities.
+Use `expectTypeOf`, `tsd`, or custom compile-time utilities.
 
-### 342. Создать `Equal<A, B>`
+### 342. Create `Equal<A, B>`
 
-Сравнивать types в compile-time tests.
+Compare types in compile-time tests.
 
-### 343. Создать `Expect<T extends true>`
+### 343. Create `Expect<T extends true>`
 
-Проверять истинность type-level assertions.
+Check the truth of type-level assertions.
 
-### 344. Создать `ExpectFalse`
+### 344. Create `ExpectFalse`
 
-Проверять ожидаемое отрицательное условие.
+Check an expected negative condition.
 
-### 345. Использовать `@ts-expect-error`
+### 345. Use `@ts-expect-error`
 
-Фиксировать intentional compile-time failures.
+Record intentional compile-time failures.
 
-### 346. Запретить `@ts-ignore`
+### 346. Prohibit `@ts-ignore`
 
-Не скрывать неожиданные compiler errors.
+Do not hide unexpected compiler errors.
 
-### 347. Тестировать generic inference
+### 347. Test generic inference
 
-Проверять точный inferred result public APIs.
+Check the exact inferred result of public APIs.
 
-### 348. Тестировать branded identifiers
+### 348. Test branded identifiers
 
-Проверять невозможность смешивания разных brands.
+Check the impossibility of mixing different brands.
 
-### 349. Тестировать discriminated unions
+### 349. Test discriminated unions
 
-Проверять narrowing и exhaustive handling.
+Check narrowing and exhaustive handling.
 
-### 350. Тестировать Result contracts
+### 350. Test Result contracts
 
-Проверять success, error и async composition types.
+Check success, error, and async composition types.
 
-### 351. Тестировать repository projections
+### 351. Test repository projections
 
-Проверять exact result shape выбранных fields.
+Check the exact result shape of selected fields.
 
-### 352. Тестировать typed filters
+### 352. Test typed filters
 
-Проверять rejection несовместимых operators.
+Check rejection of incompatible operators.
 
-### 353. Тестировать route contracts
+### 353. Test route contracts
 
-Проверять params, body и response status types.
+Check params, body, and response status types.
 
-### 354. Тестировать event catalog
+### 354. Test the event catalog
 
-Проверять correlation event name и payload.
+Check correlation between event name and payload.
 
-### 355. Создать public API type snapshots
+### 355. Create public API type snapshots
 
-Обнаруживать изменения exported signatures.
+Detect changes in exported signatures.
 
-### 356. Создать declaration tests
+### 356. Create declaration tests
 
-Компилировать generated `.d.ts` в consumer fixture.
+Compile generated `.d.ts` files in a consumer fixture.
 
-### 357. Тестировать multiple TypeScript versions
+### 357. Test multiple TypeScript versions
 
-Проверять минимально и максимально поддерживаемые compiler versions.
+Check the minimum and maximum supported compiler versions.
 
-### 358. Создать negative test fixtures
+### 358. Create negative test fixtures
 
-Хранить отдельные files с ожидаемыми compilation failures.
+Store separate files with expected compilation failures.
 
-### 359. Интегрировать type tests в CI
+### 359. Integrate type tests into CI
 
-Запускать их отдельно от runtime unit tests.
+Run them separately from runtime unit tests.
 
-### 360. Создать type coverage report
+### 360. Create a type coverage report
 
-Отслеживать `any`, unsafe assertions и непроверенные boundaries.
+Track `any`, unsafe assertions, and unvalidated boundaries.
 
-## 19. Compiler performance и maintainability
+## 19. Compiler performance and maintainability
 
-### 361. Измерить TypeScript compilation time
+### 361. Measure TypeScript compilation time
 
-Зафиксировать cold и incremental build baseline.
+Record cold and incremental build baselines.
 
-### 362. Использовать `--extendedDiagnostics`
+### 362. Use `--extendedDiagnostics`
 
-Анализировать parse, bind, check и emit durations.
+Analyze parse, bind, check, and emit durations.
 
-### 363. Использовать `--generateTrace`
+### 363. Use `--generateTrace`
 
-Исследовать медленные type instantiations.
+Research slow type instantiations.
 
-### 364. Найти expensive conditional types
+### 364. Find expensive conditional types
 
-Определить recursive и distributive hotspots.
+Identify recursive and distributive hotspots.
 
-### 365. Сократить union explosion
+### 365. Reduce union explosion
 
-Перепроектировать types с чрезмерным числом combinations.
+Redesign types with an excessive number of combinations.
 
-### 366. Ограничить recursive depth
+### 366. Limit recursive depth
 
-Добавить depth parameters или упростить nested path utilities.
+Add depth parameters or simplify nested path utilities.
 
-### 367. Кэшировать type transformations
+### 367. Cache type transformations
 
-Выносить сложные expressions в именованные aliases.
+Extract complex expressions into named aliases.
 
-### 368. Избегать excessive type-level programming
+### 368. Avoid excessive type-level programming
 
-Не заменять понятный runtime code нечитаемой type logic.
+Do not replace understandable runtime code with unreadable type logic.
 
-### 369. Контролировать error readability
+### 369. Control error readability
 
-Перепроектировать APIs с неинформативными compiler messages.
+Redesign APIs with uninformative compiler messages.
 
-### 370. Создать helper types для diagnostics
+### 370. Create helper types for diagnostics
 
-Использовать branded failure markers в complex generic constraints.
+Use branded failure markers in complex generic constraints.
 
-### 371. Исследовать project references performance
+### 371. Research project references performance
 
-Сравнить monolithic и composite builds.
+Compare monolithic and composite builds.
 
-### 372. Настроить incremental compilation
+### 372. Configure incremental compilation
 
-Использовать `.tsbuildinfo` в local и CI environments.
+Use `.tsbuildinfo` in local and CI environments.
 
-### 373. Настроить declaration-only build
+### 373. Configure declaration-only build
 
-Разделить JavaScript bundling и type declaration generation.
+Separate JavaScript bundling and type declaration generation.
 
-### 374. Проверить package boundary types
+### 374. Check package boundary types
 
-Не раскрывать internal implementation types через inferred exports.
+Do not expose internal implementation types through inferred exports.
 
-### 375. Добавить explicit return types public API
+### 375. Add explicit return types to the public API
 
-Стабилизировать declarations и снизить accidental coupling.
+Stabilize declarations and reduce accidental coupling.
 
-### 376. Использовать type-only imports
+### 376. Use type-only imports
 
-Уменьшить runtime dependency graph.
+Reduce the runtime dependency graph.
 
-### 377. Настроить API Extractor
+### 377. Configure API Extractor
 
-Формировать и проверять public type surface packages.
+Generate and validate the public type surface of packages.
 
-### 378. Создать compiler performance budget
+### 378. Create a compiler performance budget
 
-Ограничить допустимый рост type-check duration.
+Limit acceptable growth of type-check duration.
 
-### 379. Создать type complexity guidelines
+### 379. Create type complexity guidelines
 
-Зафиксировать допустимые generics, recursion и conditional nesting.
+Record allowed generics, recursion, and conditional nesting.
 
-### 380. Документировать отказ от overtyping
+### 380. Document rejection of overtyping
 
-Показывать случаи, где простой explicit contract лучше сложной inference.
+Show cases where a simple explicit contract is better than complex inference.
 
-## 20. Архитектура и production-style реализация
+## 20. Architecture and production-style implementation
 
-### 381. Создать modular backend example
+### 381. Create a modular backend example
 
-Разделить Users, Projects, Billing и Audit modules.
+Separate Users, Projects, Billing, and Audit modules.
 
-### 382. Реализовать Hexagonal Architecture
+### 382. Implement Hexagonal Architecture
 
-Использовать typed ports, adapters, commands и domain results.
+Use typed ports, adapters, commands, and domain results.
 
-### 383. Создать typed composition root
+### 383. Create a typed composition root
 
-Связать modules без service locator и unsafe casts.
+Connect modules without a service locator and unsafe casts.
 
-### 384. Создать type-safe Users module
+### 384. Create a type-safe Users module
 
-Реализовать branded IDs, value objects, repository и Result model.
+Implement branded IDs, value objects, a repository, and the Result model.
 
-### 385. Создать type-safe Projects module
+### 385. Create a type-safe Projects module
 
-Реализовать scoped access, state transitions и typed queries.
+Implement scoped access, state transitions, and typed queries.
 
-### 386. Создать type-safe Billing module
+### 386. Create a type-safe Billing module
 
-Реализовать Money, invoice states и payment error unions.
+Implement Money, invoice states, and payment error unions.
 
-### 387. Создать type-safe Audit module
+### 387. Create a type-safe Audit module
 
-Реализовать versioned event catalog и sanitized metadata.
+Implement a versioned event catalog and sanitized metadata.
 
-### 388. Реализовать PostgreSQL adapter
+### 388. Implement a PostgreSQL adapter
 
-Проверять rows runtime schemas до mapping в domain entities.
+Validate rows with runtime schemas before mapping them to domain entities.
 
-### 389. Реализовать Redis adapter
+### 389. Implement a Redis adapter
 
-Создать typed cache keys, values и expiration policies.
+Create typed cache keys, values, and expiration policies.
 
-### 390. Реализовать RabbitMQ adapter
+### 390. Implement a RabbitMQ adapter
 
-Проверять typed event contracts на publication и consumption.
+Validate typed event contracts during publication and consumption.
 
-### 391. Реализовать NestJS delivery adapter
+### 391. Implement a NestJS delivery adapter
 
-Сохранить strict application contracts за пределами decorators и framework DTOs.
+Preserve strict application contracts outside decorators and framework DTOs.
 
-### 392. Создать end-to-end typed request flow
+### 392. Create an end-to-end typed request flow
 
-Показать путь unknown request → validated DTO → command → domain → response.
+Show the path unknown request → validated DTO → command → domain → response.
 
-### 393. Создать end-to-end typed error flow
+### 393. Create an end-to-end typed error flow
 
-Показать domain error → application union → HTTP response.
+Show domain error → application union → HTTP response.
 
-### 394. Создать end-to-end typed persistence flow
+### 394. Create an end-to-end typed persistence flow
 
-Показать database row → runtime parser → mapper → branded domain entity.
+Show database row → runtime parser → mapper → branded domain entity.
 
-### 395. Создать end-to-end typed event flow
+### 395. Create an end-to-end typed event flow
 
-Показать domain event → outbox → serialized contract → validated consumer payload.
+Show domain event → outbox → serialized contract → validated consumer payload.
 
-### 396. Создать architecture tests
+### 396. Create architecture tests
 
-Проверять module boundaries, forbidden imports и public API contracts.
+Check module boundaries, forbidden imports, and public API contracts.
 
-### 397. Создать README
+### 397. Create a README
 
-Описать цели Typelock, структуру, запуск и основные type-safety patterns.
+Describe Typelock's goals, structure, startup, and main type-safety patterns.
 
-### 398. Создать ADR по type-safety boundaries
+### 398. Create an ADR for type-safety boundaries
 
-Зафиксировать, где применяются compile-time guarantees, runtime schemas и explicit assertions.
+Record where compile-time guarantees, runtime schemas, and explicit assertions are used.
 
-### 399. Создать anti-pattern catalog
+### 399. Create an anti-pattern catalog
 
-Документировать unsafe casts, overgeneric APIs, leaking ORM types и type-only validation.
+Document unsafe casts, overgeneric APIs, leaking ORM types, and type-only validation.
 
-### 400. Подготовить production readiness checklist
+### 400. Prepare a production readiness checklist
 
-Проверить strict compiler settings, runtime validation, branded boundaries, Result models, repository contracts, type tests, compiler performance и public API stability.
+Check strict compiler settings, runtime validation, branded boundaries, Result models, repository contracts, type tests, compiler performance, and public API stability.
